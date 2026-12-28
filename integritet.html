@@ -25,14 +25,14 @@
 <body>
 <main>
 <h1>Integritet i Hundraårsskeppet</h1>
-<p class="muted">Gäller appen Hundraårsskeppet i Google Play och spelet på suedesuperfly.github.io/hundraarsskeppet. Senast ändrad 25 november 2026.</p>
+<p class="muted">Gäller appen Hundraårsskeppet i Google Play och spelet på suedesuperfly.github.io/hundraarsskeppet. Senast ändrad 28 december 2026.</p>
 
 <div class="box">
 <p><strong>Kort sagt:</strong> Spelet frågar aldrig efter ditt riktiga namn, din e-post, ditt telefonnummer eller var du bor. Det finns ingen reklam och ingen spårning. Det som sparas är din spelfigur och det du gör ombord på det gemensamma skeppet. Du kan radera allt själv i spelet.</p>
 </div>
 
 <h2>Spela själv</h2>
-<p>När du spelar själv (utan det gemensamma skeppet) sparas allt bara på din egen enhet. Inget skickas till oss.</p>
+<p>När du spelar själv (utan det gemensamma skeppet) sparas allt du gör bara på din egen enhet. Spelet kan ändå kontakta vår server för att se om det gemensamma skeppet är öppet, och då skapas ett slumpat id för enheten. Det raderas efter ungefär 30 dagar om det inte hör till någon figur.</p>
 
 <h2>Det gemensamma skeppet</h2>
 <p>När du spelar med andra sparas följande på vår server:</p>
@@ -40,30 +40,30 @@
 <tr><th>Vad</th><th>Varför</th><th>Hur länge</th></tr>
 <tr><td>Figurens namn och utseende, ditt hem på skeppet</td><td>Så att andra spelare ser din figur</td><td>Tills du raderar figuren</td></tr>
 <tr><td>Spelets sparning (pengar, färdigheter, jobb och liknande)</td><td>Så att du kan fortsätta där du slutade</td><td>Tills du raderar figuren</td></tr>
-<tr><td>Chattmeddelanden och privata meddelanden</td><td>Så att chatten fungerar</td><td>Raderas automatiskt efter 30 dagar</td></tr>
+<tr><td>Chattmeddelanden och privata meddelanden</td><td>Så att chatten fungerar</td><td>Raderas automatiskt efter ungefär 30 dagar</td></tr>
 <tr><td>Vänner och blockeringar</td><td>Bara vänner kan skicka privata meddelanden, och blockerade syns inte</td><td>Tills du raderar figuren</td></tr>
-<tr><td>Rapporter om andra spelare</td><td>Så att en vuxen kan stoppa elakt eller obehagligt beteende</td><td>Tills du raderar figuren. Rapporter som andra gjort om dig sparas utan koppling till din figur.</td></tr>
+<tr><td>Rapporter om andra spelare</td><td>Så att en vuxen kan stoppa elakt eller obehagligt beteende</td><td>Tills du raderar figuren. Rapporter som andra gjort om dig finns kvar, med det rapporterade meddelandet men utan koppling till din figur.</td></tr>
 <tr><td>Röster och gåvor till skeppets projekt</td><td>Projekten är gemensamma för alla</td><td>Rösterna raderas med figuren. Gåvorna finns kvar i projekten men utan ditt namn.</td></tr>
 <tr><td>Ett slumpat id för din enhet (anonym inloggning)</td><td>Så att bara din enhet kan styra din figur</td><td>Tills du raderar figuren</td></tr>
-<tr><td>Chattnivå och föräldrans PIN-kod (sparad krypterad)</td><td>Så att en vuxen kan bestämma hur mycket figuren får chatta</td><td>Tills du raderar figuren</td></tr>
+<tr><td>Chattnivå och förälderns PIN-kod (sparad som en hash, så att ingen kan läsa koden)</td><td>Så att en vuxen kan bestämma hur mycket figuren får chatta</td><td>Tills du raderar figuren</td></tr>
 </table>
-<p>Uppgifterna sparas hos Supabase i EU (Stockholm). De säljs inte och delas inte med någon annan.</p>
+<p>Uppgifterna sparas hos vår leverantör Supabase, i EU (Stockholm). De säljs inte och lämnas inte till någon annan.</p>
 
 <h2>Barn och vuxna</h2>
 <ul>
 <li>Skeppet är stängt: en ny figur kommer ombord först när en vuxen har släppt in den.</li>
-<li>Privata meddelanden går bara mellan vänner. Chatten filtrerar fula ord, och spelet påminner om att aldrig skriva telefonnummer, adress eller var man bor.</li>
-<li>En vuxen bestämmer hur mycket varje figur får chatta: allt, bara privat med vänner eller ingen egen text alls. Den vuxna som släpper in figuren väljer nivån, och en förälder kan ändra den på barnets enhet bakom en PIN-kod (Mobilen → Mer → Föräldrainställningar).</li>
+<li>Privata meddelanden går bara mellan vänner. Chatten filtrerar fula ord, länkar och telefonnummer. Innan en spelare skriver sitt första egna meddelande visar spelet en påminnelse om säkerhet på nätet.</li>
+<li>En vuxen bestämmer hur mycket varje figur får chatta: allt, bara privat med vänner eller ingen egen text alls. Den vuxna som släpper in figuren väljer den högsta nivån, och en förälder kan välja en strängare på barnets enhet bakom en PIN-kod (Mobilen → Mer → Föräldrainställningar). Den strängaste gäller alltid.</li>
 <li>Alla kan rapportera och blockera andra spelare. En vuxen tittar på rapporterna och kan stänga av en figur.</li>
-<li>Vuxna som släpper in spelare kan läsa chatten för att kunna hantera rapporter.</li>
+<li>Vuxna som driver skeppet kan läsa all chatt, även privata meddelanden, för att kunna hantera rapporter.</li>
 </ul>
 
 <h2>Annat som spelet hämtar</h2>
-<p>Spelet hämtas från GitHub Pages. Typsnitt och kodbibliotek hämtas från Google Fonts, jsDelivr och cdnjs. Som alla webbtjänster ser de din IP-adress när filerna laddas ner, enligt sina egna integritetsvillkor. Vi får ingen sådan information.</p>
+<p>Spelet, med typsnitt och kodbibliotek, hämtas från GitHub Pages. Som alla webbtjänster ser GitHub och Supabase din IP-adress när du ansluter, enligt sina egna integritetsvillkor. Spelet kontaktar inga andra webbplatser.</p>
 <p>Appen sparar spelets filer i en cache på telefonen så att du kan spela själv även utan internet.</p>
 
 <h2 id="radera">Radera din figur och dina uppgifter</h2>
-<p><strong>I spelet:</strong> Öppna mobilen (menyn) → fliken <em>Mer</em> → <em>Radera min figur</em>. Om figuren väntar på att bli insläppt eller är avstängd finns knappen <em>Radera figuren</em> direkt på startskärmen. Figuren, sparningen, meddelandena, vännerna, blockeringarna och dina rapporter raderas direkt och för alltid.</p>
+<p><strong>I spelet:</strong> Öppna mobilen (menyn) → fliken <em>Mer</em> → <em>Radera min figur</em>. Om figuren väntar på att bli insläppt eller är avstängd finns knappen <em>Radera figuren</em> direkt på startskärmen. Figuren, sparningen, meddelandena, vännerna, blockeringarna dina rapporter och enhetens slumpade id raderas direkt och för alltid.</p>
 <p><strong>Utan spelet:</strong> Skicka ett mejl till utvecklarens e-postadress (den står under <em>Kontakt med utvecklaren</em> på appens sida i Google Play). Skriv figurens namn, eller klistra in din flyttkod (Mobilen → Mer → Din flyttkod) om du har den. Vi raderar figuren inom 30 dagar och svarar när det är klart.</p>
 <p>Att avinstallera appen raderar bara det som finns på telefonen, inte figuren på skeppet.</p>
 

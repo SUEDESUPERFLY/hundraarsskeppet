@@ -1,10 +1,11 @@
 # Supabase pausar gratisprojekt som inte används på en vecka. Då slutar det gemensamma skeppet fungera i appen
-# tills någon väcker projektet. Det här anropet var tredje dag håller databasen vaken.
+# tills någon väcker projektet. Det här anropet gör en riktig skrivning i databasen varje dag och gallrar gammal chatt.
+# Supabase anger ingen exakt gräns, så det minskar risken men är ingen garanti. Misslyckas körningen mejlar GitHub.
 name: Håll skeppet vaket
 
 on:
   schedule:
-    - cron: '17 6 */3 * *'
+    - cron: '17 6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -19,13 +20,13 @@ jobs:
         with:
           sparse-checkout: index.html
           sparse-checkout-cone-mode: false
-      - name: Fråga skeppets klocka
+      - name: Livstecken till skeppet
         run: |
           CFG=$(grep -o 'window.HS_CFG={[^}]*}' index.html | head -1)
           URL=$(printf '%s' "$CFG" | grep -o '"url": *"[^"]*"' | cut -d'"' -f4)
           KEY=$(printf '%s' "$CFG" | grep -o '"key": *"[^"]*"' | cut -d'"' -f4)
           for i in 1 2 3; do
-            if curl -fsS -X POST "$URL/rest/v1/rpc/hs_now" -H "apikey: $KEY" -H "Authorization: Bearer $KEY" \
+            if curl -fsS -X POST "$URL/rest/v1/rpc/hs_ping" -H "apikey: $KEY" -H "Authorization: Bearer $KEY" \
                  -H "Content-Type: application/json" -d '{}'; then echo; echo "Skeppet är vaket."; exit 0; fi
             sleep 20
           done

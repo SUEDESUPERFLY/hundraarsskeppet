@@ -11,6 +11,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.view.ViewGroup;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
@@ -103,6 +104,16 @@ public class MainActivity extends Activity {
             }
 
             @Override
+            public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+                // The 3D view ran out of memory (or crashed): start the page afresh instead of taking the whole app down.
+                root.removeView(view);
+                view.destroy();
+                web = null;
+                recreate();
+                return true;
+            }
+
+            @Override
             public void onPageFinished(WebView view, String url) {
                 if (url != null && url.startsWith("https://")) triedCache = false;
                 if (online()) view.getSettings().setCacheMode(WebSettings.LOAD_DEFAULT);
@@ -139,7 +150,7 @@ public class MainActivity extends Activity {
             return;
         }
         lastBack = now;
-        web.evaluateJavascript("window.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',code:'Escape',bubbles:true}))", null);
+        if (web != null) web.evaluateJavascript("window.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',code:'Escape',bubbles:true}))", null);
         Toast.makeText(this, R.string.back_again, Toast.LENGTH_SHORT).show();
     }
 
@@ -158,20 +169,23 @@ public class MainActivity extends Activity {
     @Override
     protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
-        web.saveState(out);
+        if (web != null) web.saveState(out);
     }
 
     @Override
     protected void onResume() {
         super.onResume();
+        if (web == null) return;
         web.onResume();
         web.resumeTimers();
     }
 
     @Override
     protected void onPause() {
-        web.onPause();
-        web.pauseTimers();
+        if (web != null) {
+            web.onPause();
+            web.pauseTimers();
+        }
         super.onPause();
     }
 
